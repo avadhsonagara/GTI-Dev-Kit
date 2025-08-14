@@ -60,14 +60,14 @@ The repository includes the following script, tailored to retrieve and display V
 ## How to Run the Script
 Follow these steps to set up and run the script:
 
-### 1.  **Install Dependencies**
+### 1.  Install Dependencies
 Ensure you have the required Python libraries installed. Run the following command in your terminal or command prompt:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2.  **Configure API Credentials**
+### 2.  Configure API Credentials
 The script requires a valid GTI API key and product header. Replace the placeholders in `widget.py`:
 
 ```python
@@ -75,17 +75,17 @@ GTI_API_KEY = "YOUR_API_KEY"
 X_TOOL_HEADER = "YOUR_PRODUCT_NAME"
 ```
 
-### 3.  **Run the Script**
+### 3.  Run the Script
 Execute the script using Python from the command line. Navigate to the `gti_widget` directory and run:
 
 ```bash
 python widget.py
 ```
 
-### 4.  **Customize Inputs**
+### 4.  Customize Inputs
 Modify the default observable in `widget.py` (e.g., `observable = "1.1.1.1"`) to target a different IP, domain, URL, or file hash. Refer to inline comments for guidance on required parameters and formats.
 
-### 5.  **Review Output**
+### 5.  Review Output
 The script generates a widget URL and detection ratio for the specified observable. SExample outputs are available in the `/gti_widget` directory. For instance, the output of the `widget.py` script can be found in the `widget_output.md` file.
 
 ## Additional Notes

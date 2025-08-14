@@ -196,14 +196,14 @@ The following table lists the threat list categories supported by the GTI API, i
 ## How to Run the Scripts
 Follow these steps to set up and run the scripts:
 
-### 1.  **Install Dependencies**
+### 1.  Install Dependencies
 Ensure you have the required Python libraries installed. Run the following command in your terminal or command prompt:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2.  **Configure API Credentials**
+### 2.  Configure API Credentials
 All scripts require a valid GTI API key and product header. Replace the placeholders in each script:
 
 ```python
@@ -211,7 +211,7 @@ GTI_API_KEY = "YOUR_API_KEY"
 X_TOOL_HEADER = "YOUR_PRODUCT_NAME"
 ```
 
-### 3.  **Run a Script**
+### 3.  Run a Script
 Execute any script using Python from the command line. Navigate to the `threat_list_and_ioc_stream_ingestion` directory and run:
 
   - For Threat List Ingestion:
@@ -224,10 +224,10 @@ Execute any script using Python from the command line. Navigate to the `threat_l
     python python ingest_ioc_stream.py
     ```
 
-### 4.  **Customize Inputs**
+### 4.  Customize Inputs
 Modify the default inputs in each script (e.g., threat list name, polling interval) as needed. Refer to inline comments for guidance on required parameters and formats. For example, in `ingest_threat_list.py`, change `list_name = "ransomware"` to another category like `phishing`.
 
-### 5.  **Review Output**
+### 5.  Review Output
 Each script generates detailed threat intelligence results, including IOC counts and summary tables. Example outputs are available in the `/threat_list_and_ioc_stream_ingestion` directory. For instance, the output of the `ingest_ioc_stream.py` script can be found in the `ingest_ioc_stream_output.md` file. Similar output files are provided for other scripts in the same directory, offering example results and detailed explanations of the JSON structure.
 
 

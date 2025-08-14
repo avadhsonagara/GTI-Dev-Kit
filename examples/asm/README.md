@@ -93,14 +93,14 @@ The repository includes the following scripts, tailored to search and process AS
 ## How to Run the Scripts
 Follow these steps to set up and run the scripts:
 
-### 1.  **Install Dependencies**
+### 1.  Install Dependencies
 Ensure you have the required Python libraries installed. Run the following command in your terminal or command prompt:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2.  **Configure API Credentials**
+### 2.  Configure API Credentials
 Both scripts require a valid GTI API key and product header. Replace the placeholders in each script:
 
 ```python
@@ -108,7 +108,7 @@ GTI_API_KEY = "YOUR_API_KEY"
 X_TOOL_HEADER = "YOUR_PRODUCT_NAME"
 ```
 
-### 3.  **Run the Scripts**
+### 3.  Run the Scripts
 Navigate to the `asm` directory and execute the desired script using Python from the command line.
 
   - For one-time issue retrieval:
@@ -121,11 +121,11 @@ Navigate to the `asm` directory and execute the desired script using Python from
     python ingest_asm_issues_with_polling.py
     ```
 
-### 4.  **Customize Inputs**
+### 4.  Customize Inputs
 
 Modify the query string in the scripts (e.g., `query_string` in `main()` or `poll_asm_issues()`) to filter issues by criteria like severity or `asset_type`. For polling, adjust `polls` and `interval` in `ingest_asm_issues_with_polling.py` to control polling frequency. Refer to inline comments and the "**Input Parameters**" section for guidance on formats.
 
-### 5.  **Review Output**
+### 5.  Review Output
 
 The scripts generate formatted JSON output for ASM issues per request or poll. Example outputs are available in the `/asm` directory. For instance, the output of the `ingest_asm_issues.py` script can be found in the `ingest_asm_issues_output.md` file.Similar output files are provided for other scripts in the same directory, offering example results and detailed explanations of the JSON structure.
 

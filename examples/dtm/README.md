@@ -119,7 +119,7 @@ The repository includes the following scripts, tailored to fetch and process DTM
 ## How to Run the Scripts
 Follow these steps to set up and run the scripts:
 
-### 1.  **Install Dependencies**
+### 1.  Install Dependencies
 
 Ensure you have the required Python libraries installed. Run the following command in your terminal or command prompt:
 
@@ -128,7 +128,7 @@ pip install -r requirements.txt
 ```
 
 
-### 2.  **Configure API Credentials**
+### 2.  Configure API Credentials
 
 Both scripts require a valid GTI API key and product header. Replace the placeholders in each script:
 
@@ -137,7 +137,7 @@ GTI_API_KEY = "YOUR_API_KEY"
 X_TOOL_HEADER = "YOUR_PRODUCT_NAME"
 ```
 
-### 3.  **Run the Scripts**
+### 3.  Run the Scripts
 
 Navigate to the `dtm` directory and execute the desired script using Python from the command line.
 
@@ -151,11 +151,11 @@ Navigate to the `dtm` directory and execute the desired script using Python from
     python ingest_dtm_alerts_with_polling.py
     ```
 
-### 4.  **Customize Inputs**
+### 4.  Customize Inputs
 
 Modify the query parameters in the scripts (e.g., `params` in `main()` or `poll_dtm_alerts()`) to filter alerts by criteria like `since`, `severity`, or `alert_type`. For polling, adjust `polls` and `interval` in `ingest_dtm_alerts_with_polling.py` to control polling frequency. Refer to inline comments for guidance on parameters and formats.
 
-### 5.  **Review Output**
+### 5.  Review Output
 The scripts generate formatted JSON output for up to three DTM alerts per request or poll. Example outputs are available in the `/dtm` directory. For instance, the output of the `ingest_dtm_alerts.py` script can be found in the `ingest_dtm_alerts_output.md` file.Similar output files are provided for other scripts in the same directory, offering example results and detailed explanations of the JSON structure.
 
 
