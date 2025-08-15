@@ -1,4 +1,3 @@
-import json
 from unittest.mock import patch, MagicMock
 from requests.exceptions import Timeout
 from typing import Dict

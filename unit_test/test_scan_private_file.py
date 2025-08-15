@@ -1,7 +1,6 @@
 import pytest
 from unittest.mock import patch, MagicMock
 import requests
-import os
 import json
 from examples.file_and_url_scanning.private_scanning.scan_file import (
     make_api_request,

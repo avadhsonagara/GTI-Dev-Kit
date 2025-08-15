@@ -1,8 +1,6 @@
 import pytest
 from unittest.mock import patch, MagicMock
-import json
 import requests
-import time
 from examples.threat_list_and_ioc_stream_ingestion.ingest_ioc_stream_with_polling import (
     make_api_request,
     get_ioc_stream_objects,
