@@ -7,167 +7,7 @@ from examples.asm.ingest_asm_issues import (
     print_asm_results,
     BASE_URL,
 )
-
-# Mock API response from api_output.json
-MOCK_API_RESPONSE = {
-    "success": True,
-    "message": "Search completed!",
-    "result": {
-        "timed_out": False,
-        "more": True,
-        "total_pages": 200,
-        "hits": [
-            {
-                "id": "00102ce77683084de663792fc8b433bba30d9180a0638d602b6441c579d7e66d",
-                "uid": "00102ce77683084de663792fc8b433bba30d9180a0638d602b6441c579d7e66d",
-                "uuid": "7d26ae2e-bbbf-4d43-b709-d8dfb21ff9f6",
-                "description": "A cookie was found, missing the 'HttpOnly' attribute. HttpOnly is a flag included in a Set-Cookie HTTP response header. Using the HttpOnly flag when generating a cookie helps mitigate the risk of client side script accessing the protected cookie.",
-                "dynamic_id": 21119403,
-                "name": "insecure_cookie_httponly_attribute",
-                "pretty_name": "Insecure Cookie (Missing 'HttpOnly' Attribute)",
-                "upstream": "intrigue",
-                "last_seen": "2020-07-14T15:18:51.000Z",
-                "first_seen": "2020-06-29T00:46:43.000Z",
-                "entity_uid": "26b14faf40c7ab30f955b539e9b173c44ac2413f54cfc52103753ca8b21cc7ce",
-                "entity_type": "Intrigue::Entity::Uri",
-                "entity_name": "https://advertising.amazon.ca:443",
-                "alias_group": "1467",
-                "collection": "amazon",
-                "collection_uuid": "53ece40b-d2ea-465d-82ad-216539c2dc3f",
-                "collection_type": "pre_collection",
-                "organization_uuid": None,
-                "summary": {
-                    "pretty_name": "Insecure Cookie (Missing 'HttpOnly' Attribute)",
-                    "severity": 5,
-                    "scoped": True,
-                    "confidence": "confirmed",
-                    "status": "closed_no_repro",
-                    "category": "application",
-                    "identifiers": None,
-                    "status_new": "closed",
-                    "status_new_detailed": "no_repro",
-                    "ticket_list": None,
-                },
-                "tags": [],
-                "cisa_known_exploited": None,
-                "epss_v2_score_lte": None,
-                "epss_v2_percentile_gte": None,
-            },
-            {
-                "id": "7b6b31706c023d2a81e55440b6dacbeb331336711bc8373c7053019e8a27d431",
-                "uid": "7b6b31706c023d2a81e55440b6dacbeb331336711bc8373c7053019e8a27d431",
-                "uuid": "065e5afe-2a1c-49f9-bc7f-c2ba98c0f312",
-                "description": "A cookie was found, missing the 'HttpOnly' attribute. HttpOnly is a flag included in a Set-Cookie HTTP response header. Using the HttpOnly flag when generating a cookie helps mitigate the risk of client side script accessing the protected cookie.",
-                "dynamic_id": 15856601,
-                "name": "insecure_cookie_httponly_attribute",
-                "pretty_name": "Insecure Cookie (Missing 'HttpOnly' Attribute)",
-                "upstream": "intrigue",
-                "last_seen": "2020-07-14T15:18:51.000Z",
-                "first_seen": "2020-06-29T00:46:43.000Z",
-                "entity_uid": "124443764c3426acf71ef2ccc91b7eb34d98f94820095a2826be006d0c7ca3dd",
-                "entity_type": "Intrigue::Entity::Uri",
-                "entity_name": "http://buy.amazon.com:80",
-                "alias_group": "1383",
-                "collection": "amazon",
-                "collection_uuid": "53ece40b-d2ea-465d-82ad-216539c2dc3f",
-                "collection_type": "pre_collection",
-                "organization_uuid": None,
-                "summary": {
-                    "pretty_name": "Insecure Cookie (Missing 'HttpOnly' Attribute)",
-                    "severity": 5,
-                    "scoped": True,
-                    "confidence": "confirmed",
-                    "status": "open_new",
-                    "category": "application",
-                    "identifiers": None,
-                    "status_new": "open",
-                    "status_new_detailed": "new",
-                    "ticket_list": None,
-                },
-                "tags": [],
-                "cisa_known_exploited": None,
-                "epss_v2_score_lte": None,
-                "epss_v2_percentile_gte": None,
-            },
-            {
-                "id": "7d0cbfca575158ced1561d17484257e20ab7ea854ec3d0745d7022613f448eb3",
-                "uid": "7d0cbfca575158ced1561d17484257e20ab7ea854ec3d0745d7022613f448eb3",
-                "uuid": "a2c2baa8-26f6-4da2-b8a3-3b9d8d48e4fc",
-                "description": "A cookie was found, missing the 'secure' attribute",
-                "dynamic_id": 21215409,
-                "name": "insecure_cookie_httponly_attribute",
-                "pretty_name": "Insecure Cookie (Missing 'HttpOnly' Attribute)",
-                "upstream": "intrigue",
-                "last_seen": "2020-07-14T15:18:51.000Z",
-                "first_seen": "2020-06-29T00:46:43.000Z",
-                "entity_uid": "db14144c53a8d0c93c0eec5c6b140433ce332374381c0b597aa2d9a14d95077a",
-                "entity_type": "Intrigue::Entity::Uri",
-                "entity_name": "https://cc.amazon.com:443",
-                "alias_group": "1474",
-                "collection": "amazon",
-                "collection_uuid": "53ece40b-d2ea-465d-82ad-216539c2dc3f",
-                "collection_type": "pre_collection",
-                "organization_uuid": None,
-                "summary": {
-                    "pretty_name": "Insecure Cookie (Missing 'HttpOnly' Attribute)",
-                    "severity": 5,
-                    "scoped": True,
-                    "confidence": "confirmed",
-                    "status": "open_new",
-                    "category": "application",
-                    "identifiers": None,
-                    "status_new": "open",
-                    "status_new_detailed": "new",
-                    "ticket_list": None,
-                },
-                "tags": [],
-                "cisa_known_exploited": None,
-                "epss_v2_score_lte": None,
-                "epss_v2_percentile_gte": None,
-            },
-            {
-                "id": "e2462f7b9b957547593e93521c737447fcb58cf2edcaad03c55d3d6d551bd1e1",
-                "uid": "e2462f7b9b957547593e93521c737447fcb58cf2edcaad03c55d3d6d551bd1e1",
-                "uuid": "8bfea273-9857-465f-9b1a-4bd1a0314b8b",
-                "description": "A cookie was found, missing the 'secure' attribute",
-                "dynamic_id": 16085842,
-                "name": "insecure_cookie_secure_attribute",
-                "pretty_name": "Insecure Cookie (Missing 'Secure' Attribute)",
-                "upstream": "intrigue",
-                "last_seen": "2020-07-14T15:18:51.000Z",
-                "first_seen": "2020-06-29T00:46:43.000Z",
-                "entity_uid": "26b14faf40c7ab30f955b539e9b173c44ac2413f54cfc52103753ca8b21cc7ce",
-                "entity_type": "Intrigue::Entity::Uri",
-                "entity_name": "https://advertising.amazon.ca:443",
-                "alias_group": "1467",
-                "collection": "amazon",
-                "collection_uuid": "53ece40b-d2ea-465d-82ad-216539c2dc3f",
-                "collection_type": "pre_collection",
-                "organization_uuid": None,
-                "summary": {
-                    "pretty_name": "Insecure Cookie (Missing 'Secure' Attribute)",
-                    "severity": 5,
-                    "scoped": True,
-                    "confidence": "confirmed",
-                    "status": "open_new",
-                    "category": "application",
-                    "identifiers": None,
-                    "status_new": "open",
-                    "status_new_detailed": "new",
-                    "ticket_list": None,
-                },
-                "tags": [],
-                "cisa_known_exploited": None,
-                "epss_v2_score_lte": None,
-                "epss_v2_percentile_gte": None,
-            },
-        ],
-        "page": 0,
-        "page_size": 50,
-        "total_hits": 10000,
-        "next_page_token": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiemlwIjoiREVGIn0.yb-CKoy0ixZ_NJ09iV8PazK8dCstWFwSu5UKF_37qgdaNhLYzzQ7FA.XVKUzQzbqEYyl9GH.C_souB36B36ozYC1BFDv_lfMO3LTFYWewZdH4ZJKAcI_yeI5C8of71BfWs24--wV4dDNMQTf4AvY8joW_1fVSwTayNVTLheyuQDtbM0k7RoALhHmTl7uPFkL7uUBNkcZK8S_rTAxTgEIE4iZY79yXb8KA7NKteIA8jnxVxIEgUMAM5ksdbp7jIlY_yp31O010nnWqhQeqB3wX_2vVJJUDYpwpEfXm6B2hJ8ub3H0DpU19Qqvq7n6j7wphNm5HAfe_DJgqnImdal6fgqqU8MmElxm6NmIOHiMXLqT_eQNGU6zWMEoSMBYUVoIvldiTVYUY4fZbPWZD81ZSu-6KC0BzD3_A8VC-tGE94GGITIUsqfZjJ0tXCTRdwqJ7o89mVlyZlW3obzjJPHLV76qeG6iYg7HukP6NqwweWHpCJ1LcwpiSbMmlUILqA1aH0A4n6ME9gKGGTad3UHhbzOqCJJfIfWpbv2kEg0ru10RqepJzbpKO05mmm_T6YxIbtrr_RVcEkDsrOxJDlPWxTVpJvMHjjZNEHT0tum-MNadIv5qLRUBM68SKf309TeH__8lbhthNlqPTKH-WOWEcW5oU2kYjaEKq_jG4OwhVtUCdxrt8_FlFboUVvtbc1HT03iZ2EwO8f7IgXJc1JExk16CMp4b81CexJuJkAR7ZxyvbO_4FY0KgTbYAGxm1rwU2OgQ9KbMiGrE2vhNriauEmRFYXOm3TD-sqahCLjO4vM1u5ScLrfUuJV46-_yfIuMOAxFH8TXcxqyAdWqZPmVk6Br-b4Ze1IJICLK_mvZNzW1QkEOqIar2-VLZHcpS2bL9SM8bxbqzIy9ymOCbkfoSClMyK5QfJeYW3_icdIXtD3d71YX6khxjt-EC9PvOraRO_-R1uUggI2kCnOPEdbolE8R.Sgv3BmgPx_AoDxgNXtC9PQ",
-    },
-}
+from unit_test.constants import ASM_ISSUES_API_RESPONSE
 
 
 @pytest.fixture
@@ -179,7 +19,7 @@ def mock_requests_get():
 def test_make_api_request_success(mock_requests_get):
     """Test successful API request."""
     mock_response = MagicMock(status_code=200)
-    mock_response.json.return_value = MOCK_API_RESPONSE
+    mock_response.json.return_value = ASM_ISSUES_API_RESPONSE
     mock_requests_get.return_value = mock_response
 
     query_string = "severity:5"
@@ -187,7 +27,7 @@ def test_make_api_request_success(mock_requests_get):
     result = make_api_request(url, params={"page_size": 1000})
 
     assert result["success"] is True
-    assert result["data"] == MOCK_API_RESPONSE
+    assert result["data"] == ASM_ISSUES_API_RESPONSE
     assert result["error"] is None
     assert result["status_code"] == 200
     assert result["should_retry"] is False
@@ -348,14 +188,14 @@ def test_make_api_request_unexpected_error(mock_requests_get):
 def test_search_asm_issues_success(mock_requests_get):
     """Test successful ASM issues search."""
     mock_response = MagicMock(status_code=200)
-    mock_response.json.return_value = MOCK_API_RESPONSE
+    mock_response.json.return_value = ASM_ISSUES_API_RESPONSE
     mock_requests_get.return_value = mock_response
 
     query_string = "severity:5"
     result = search_asm_issues(query_string)
 
     assert result["success"] is True
-    assert result["data"] == MOCK_API_RESPONSE
+    assert result["data"] == ASM_ISSUES_API_RESPONSE
     assert result["error"] is None
     assert result["status_code"] == 200
     assert result["should_retry"] is False
@@ -383,7 +223,7 @@ def test_search_asm_issues_failed(mock_requests_get):
 
 def test_print_asm_results_success(capsys):
     """Test printing successful ASM results."""
-    result = print_asm_results({"success": True, "data": MOCK_API_RESPONSE})
+    result = print_asm_results({"success": True, "data": ASM_ISSUES_API_RESPONSE})
     captured = capsys.readouterr()
 
     assert result is True
@@ -397,7 +237,7 @@ def test_print_asm_results_success(capsys):
     assert '"entity_name": "https://cc.amazon.com:443"' in captured.out
     assert (
         '"entity_name": "https://advertising.amazon.ca:443"' in captured.out
-    )  # Appears in fourth hit, not displayed
+    ) 
 
 
 def test_print_asm_results_no_hits(capsys):
@@ -423,7 +263,7 @@ def test_print_asm_results_failed_request(capsys):
 
 def test_print_asm_results_formatting_error(capsys):
     """Test printing with formatting error."""
-    response = {"success": True, "data": None}  # Invalid data structure
+    response = {"success": True, "data": None} 
     result = print_asm_results(response)
     captured = capsys.readouterr()
 
@@ -435,10 +275,12 @@ def test_main_retry_logic(mock_requests_get, capsys):
     """Test main function retry logic for failed requests."""
     mock_response_fail = MagicMock(status_code=429)
     mock_response_success = MagicMock(status_code=200)
-    mock_response_success.json.return_value = MOCK_API_RESPONSE
+    mock_response_success.json.return_value = ASM_ISSUES_API_RESPONSE
     mock_requests_get.side_effect = [mock_response_fail, mock_response_success]
 
-    with patch("examples.asm.ingest_asm_issues.search_asm_issues") as mock_search_asm_issues:
+    with patch(
+        "examples.asm.ingest_asm_issues.search_asm_issues"
+    ) as mock_search_asm_issues:
         mock_search_asm_issues.side_effect = [
             {
                 "success": False,
@@ -448,7 +290,7 @@ def test_main_retry_logic(mock_requests_get, capsys):
             },
             {
                 "success": True,
-                "data": MOCK_API_RESPONSE,
+                "data": ASM_ISSUES_API_RESPONSE,
                 "status_code": 200,
                 "should_retry": False,
             },
